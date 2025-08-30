@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tech.Care – Patient Dashboard (Jessica Taylor)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="./app.js" type="module" defer></script>
+</head>
+<body>
+  <div class="header header--modern">
+    <div class="header-content">
+      <div class="logo logo--modern">
+        <img src="images/TestLogo@2x.png" alt="Tech.Care Logo" style="height:36px;width:auto;vertical-align:middle;margin-right:10px;">
+      </div>
+          <div class="nav nav--modern">
+            <a href="#"><img src="images/home.png" alt="Overview" style="width:16px;height:17px;vertical-align:middle;display:inline-block;margin-right:0;">Overview</a>
+            <a href="#" class="active"><img src="images/group_FILL0.png" alt="Patients" style="width:24px;height:17px;vertical-align:middle;display:inline-block;margin-right:0;">Patients</a>
+            <a href="#"><img src="images/calendar.png" alt="Schedule" style="width:15px;height:17px;vertical-align:middle;display:inline-block;margin-right:0;">Schedule</a>
+            <a href="#"><img src="images/chat_bubble.png" alt="Message" style="width:19px;height:17px;vertical-align:middle;display:inline-block;margin-right:0;">Message</a>
+            <a href="#"><img src="images/credit_card.png" alt="Transactions" style="width:22px;height:17px;vertical-align:middle;display:inline-block;margin-right:0;">Transactions</a>
+          </div>
+          <div class="profile profile--modern">
+            <img class="avatar" src="images/senior-woman-doctor-and-portrait-smile-for-health-2023-11-27-05-18-16-utc@2x.png" alt="Dr. Jose Simmons">
+            <div class="info">
+              <span class="name">Dr. Jose Simmons</span>
+              <span class="role">General Practitioner</span>
+            </div>
+            <img class="profile-settings" src="images/settings_FILL0.png" alt="Settings" style="width:19px;height:20px;margin-left:16px;cursor:pointer;">
+            <img class="profile-dots" src="images/3DOTS1.png" alt="More" style="width:4px;height:18px;margin-left:12px;cursor:pointer;">
+          </div>
+  
+    </div>
+  </div>
+  <div class="container main-layout">
+    <aside class="sidebar">
+      <div class="patients-header" style="display:flex;align-items:center;justify-content:space-between;margin:0 16px 10px 16px;">
+        <span style="font-weight:700;font-size:1.35em;color:#12223c;">Patients</span>
+        <img src="images/search_FILL0.png" alt="Search" style="width:18px;height:18px;opacity:0.8;">
+      </div>
+      <!-- <div class="search">
+        <input type="text" placeholder="Search patients..." disabled>
+      </div> -->
+      <div class="patients-list">
+        <ul>
+          <li class="selected">
+            <img class="avatar" alt="Jessica Taylor">
+            <div class="patient-info">
+              <span class="name">Jessica Taylor</span>
+              <span class="meta">28, Female</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </aside>
+    <main class="main">
+      <section class="diagnosis-history">
+        <h2>Diagnosis History</h2>
+        <div style="background:#f3eafd; border-radius:14px; padding:18px 24px 12px 24px; margin-bottom: 24px;">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between;">
+            <div style="flex:2;">
+              <div style="font-weight:600; font-size:1.1em; margin-bottom:8px;">Blood Pressure</div>
+              <canvas id="bpChart" width="600" height="180" style="width:600px; height:180px;"></canvas>
+              <!-- Hidden elements for data-bind so JS can set them safely -->
+              <span data-bind="bp_levels" style="display:none"></span>
+            </div>
+            <div style="flex:1; margin-left:32px;">
+              <div style="font-weight:600; color:#e16ad6; font-size:1em;">Systolic</div>
+              <div style="font-size:2em; font-weight:700; color:#222;"><span data-bind="bp_systolic">—</span></div>
+              <div style="color:#222; font-size:1em; margin-bottom:12px;"><span data-bind="bp_levels">Higher than Average</span></div>
+              <div style="font-weight:600; color:#7c6ae1; font-size:1em;">Diastolic</div>
+              <div style="font-size:2em; font-weight:700; color:#222;"><span data-bind="bp_diastolic">—</span></div>
+              <div style="color:#222; font-size:1em;"><span data-bind="bp_levels">Lower than Average</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="diagnosis-cards">
+          <div class="diagnosis-card normal">
+            <div class="icon"><img src="images/Lungs.png" alt="Lungs" class="diagnosis-icon-img"></div>
+            <div class="label">Respiratory Rate</div>
+            <div class="value"><span data-bind="respiratory_rate">—</span> bpm</div>
+            <div class="label label--sub"><span style="color:#888;font-size:14px;font-weight: normal;" data-bind="rr_levels">Normal</span></div>
+          </div>
+          <div class="diagnosis-card normal">
+            <div class="icon"><img src="images/temperature.png" alt="Temperature" class="diagnosis-icon-img"></div>
+            <div class="label">Temperature</div>
+            <div class="value"><span data-bind="temperature">—</span>°F</div>
+            <div class="label label--sub"><span style="color:#888;font-size:14px;font-weight: normal;" data-bind="temp_levels">Normal</span></div>
+          </div>
+          <div class="diagnosis-card critical">
+            <div class="icon"><img src="images/HeartBPM.png" alt="Heart" class="diagnosis-icon-img"></div>
+            <div class="label">Heart Rate</div>
+            <div class="value"><span data-bind="heart_rate">—</span> bpm</div>
+            <div class="label label--sub"><span style="display:inline-flex;align-items:center;"><svg width="16" height="16" viewBox="0 0 16 16" style="margin-right:6px;vertical-align:middle;"><polygon points="8,12 3,6 13,6" fill="#072635"/></svg><span style="color:hsl(300, 6%, 3%);font-size:14px;font-weight: normal;" data-bind="hr_levels">Lower than Average</span></span></div>
+          </div>
+        </div>
+      </section>
+      <!-- Diagnostic List Table for JS population -->
+      <section class="card" aria-label="Diagnostic list">
+        <div class="card__head">
+          <h3 class="card__title">Diagnostic List</h3>
+        </div>
+        <div class="table">
+          <div class="table__row table__row--head" role="row">
+            <div class="table__cell">Problem/Diagnosis</div>
+            <div class="table__cell">Description</div>
+            <div class="table__cell">Status</div>
+          </div>
+          <div class="table__body scrollable-diagnostic-list" data-bind="diagnostic_list"></div>
+        </div>
+      </section>
+      <!-- Lab Results List for JS population -->
+      <!-- <section class="card" aria-label="Lab results">
+        <div class="card__head">
+          <h3 class="card__title">Lab Results</h3>
+        </div>
+        <ul class="lab-list" data-bind="lab_results"></ul>
+      </section> -->
+    </main>
+    <div class="details-column" style="display:flex;flex-direction:column;align-items:center;width:340px;min-width:260px;max-width:340px;">
+      <aside class="patient-details">
+        <img class="avatar" data-bind="profile_picture" alt="Patient Photo">
+        <div class="name" data-bind="name">—</div>
+        <ul class="info-list">
+          <li><span class="icon-info"><img src="images/BirthIcon@2x.png" alt="DOB" style="width:24px;height:24px;"></span><div class="info-text"><span class="label">Date Of Birth</span><span class="value" data-bind="date_of_birth">—</span></div></li>
+          <li><span class="icon-info"><img src="images/age.png" alt="Age" style="width:24px;height:24px;"></span><div class="info-text"><span class="label">Age</span><span class="value" data-bind="age">—</span></div></li>
+          <li><span class="icon-info"><img src="images/Gender.png" alt="Gender" style="width:24px;height:24px;"></span><div class="info-text"><span class="label">Gender</span><span class="value" data-bind="gender">—</span></div></li>
+          <li><span class="icon-info"><img src="images/Phone.png" alt="Contact" style="width:24px;height:24px;"></span><div class="info-text"><span class="label">Contact Info.</span><span class="value" data-bind="phone_number">—</span></div></li>
+          <li><span class="icon-info"><img src="images/Phone.png" alt="Emergency" style="width:24px;height:24px;"></span><div class="info-text"><span class="label">Emergency Contacts</span><span class="value" data-bind="emergency_contact">—</span></div></li>
+          <li><span class="icon-info"><img src="images/Insurance.png" alt="Insurance" style="width:24px;height:24px;"></span><div class="info-text"><span class="label">Insurance Provider</span><span class="value" data-bind="insurance_type">—</span></div></li>
+        </ul>
+    <button class="show-info-btn">Show All Information</button>
+      </aside>
+      <section class="card card--labresults" aria-label="Lab results">
+        <div class="card__head">
+          <h3 class="card__title">Lab Results</h3>
+        </div>
+        <ul class="lab-list" data-bind="lab_results"></ul>
+      </section>
+    </div>
+    <aside class="lab-results">
+  <!-- ...existing code... (Lab Results now only in sidebar area) -->
+    </aside>
+  </div>
+</body>
+</html>
